@@ -1,15 +1,121 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Redirecting...</title>
 
-    <title>Redirecting...</title>
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-    <meta http-equiv="refresh" content="0;url=www.flipkart.com">
+body {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+    background: linear-gradient(-45deg,
+        #090979, #6a11cb, #ff0080, #00c9ff);
+    background-size: 400% 400%;
+    animation: gradient 8s ease infinite;
+    color: white;
+}
+
+@keyframes gradient {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.card {
+    width: 90%;
+    max-width: 380px;
+    padding: 40px 25px;
+    text-align: center;
+    border-radius: 25px;
+    background: rgba(255,255,255,0.13);
+    border: 1px solid rgba(255,255,255,0.3);
+    backdrop-filter: blur(15px);
+    box-shadow: 0 15px 50px rgba(0,0,0,0.25);
+    animation: appear 1s ease;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(35px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.loader {
+    width: 65px;
+    height: 65px;
+    border: 5px solid rgba(255,255,255,0.25);
+    border-top: 5px solid white;
+    border-radius: 50%;
+    margin: 0 auto 25px;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+h1 {
+    font-size: 26px;
+    margin-bottom: 12px;
+}
+
+p {
+    font-size: 14px;
+    opacity: 0.85;
+    line-height: 1.6;
+}
+
+button {
+    margin-top: 25px;
+    padding: 13px 28px;
+    border: none;
+    border-radius: 30px;
+    background: white;
+    color: #6a11cb;
+    font-weight: bold;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.07);
+    box-shadow: 0 5px 20px rgba(255,255,255,0.3);
+}
+</style>
 </head>
+
 <body>
-    <p>Redirecting you to the website...</p>
+
+<div class="card">
+    <div class="loader"></div>
+    <h1>Redirecting...</h1>
+    <p>Please wait while we take you to your destination website.</p>
+    <button onclick="openWebsite()">Open Website →</button>
+</div>
+
+<script>
+// CHANGE YOUR WEBSITE URL HERE
+const websiteURL = "www.flipkart.com";
+
+function openWebsite() {
+    window.location.replace(websiteURL);
+}
+
+// Automatic redirect after 3 seconds
+setTimeout(openWebsite, 3000);
+</script>
+
 </body>
-</html>
+    </html>
+    
